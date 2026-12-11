@@ -31,11 +31,22 @@ UC-CCJE-Platform/
 ├── ROADMAP.md
 ├── docs/
 │   ├── architecture.md
-│   └── content-validation.md
+│   ├── content-validation.md
+│   ├── program-structure.md
+│   └── hosting.md
 ├── platform/          shared code: auth, roles, database, AI, exports
 ├── committees/        one folder per committee
+├── programs/          one workspace per program (Criminology first)
 └── data/              local data only, never committed
 ```
+
+## Program workspaces
+
+Each program has a workspace: Academic Concerns, Documentation, Endterm Requirements, Forms and Templates, Key Result Areas, and PC's Corner. See [docs/program-structure.md](docs/program-structure.md).
+
+## Hosting
+
+Planned for the Dean's PC, reachable from anywhere through a secure tunnel. See [docs/hosting.md](docs/hosting.md).
 
 ## Privacy
 

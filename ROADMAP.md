@@ -8,6 +8,8 @@ Target dates are rough and will move. Status: ✅ done · 🔨 in progress · �
 - ⬜ Move the existing research platform into `committees/01-research`
 - ⬜ Move shared code into `platform/` (login, roles, database, AI, PDF export)
 - ⬜ Confirm committees, heads, and who gets access with the Dean
+- ✅ Program structure written down from the Criminology Program note ([docs/program-structure.md](docs/program-structure.md))
+- ⬜ Set up the Dean's PC as host with a secure tunnel ([docs/hosting.md](docs/hosting.md))
 
 ## Phase 1 — Research Committee v1
 
@@ -26,6 +28,11 @@ Target dates are rough and will move. Status: ✅ done · 🔨 in progress · �
 - ⬜ Audit log (who changed what, and when)
 - ⬜ Shared file storage and search across all committees
 - ⬜ Backups
+- ⬜ Program workspace: Academic Year and trimester structure, shared by all programs
+- ⬜ PC's Corner: Program Chair's Report, Course Offerings, Faculty Loadings, Memo
+- ⬜ Key Result Area folders per AY and trimester: Program of Action, AAR, Endterm Report, Communication Letter
+- ⬜ Endterm Requirements: a folder for each faculty member
+- ⬜ Forms and Templates library
 
 ## Phase 3 — Faculty Development and Quality Assurance
 
@@ -60,3 +67,6 @@ Quality Assurance
 - Who heads each committee, and who can see which records?
 - Which accreditation body and standards should QA follow first?
 - Will UC IT approve the server setup and network access?
+- Do Internship and Library go under Other Programs, or become their own committees?
+- Does Tracer belong with Alumni?
+- Do the trimester folders (Program of Action, AAR, Endterm Report, Communication Letter) apply to every Key Result Area?
