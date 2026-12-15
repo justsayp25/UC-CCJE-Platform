@@ -1,0 +1,19 @@
+# Debian/Ubuntu service: starts the platform on boot and restarts it if it stops.
+# Install:  sudo cp deploy/ccje.service /etc/systemd/system/ && sudo systemctl enable --now ccje
+[Unit]
+Description=CCJE Research Platform
+After=network.target
+
+[Service]
+User=ccje
+WorkingDirectory=/opt/ccje
+ExecStart=/opt/ccje/.venv/bin/python run.py --no-browser --host 127.0.0.1 --port 5000 --secure-cookies
+Environment=CCJE_BOOTSTRAPPED=1
+Restart=on-failure
+# Hardening: it only needs to write to its own data folder
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/ccje/data
+
+[Install]
+WantedBy=multi-user.target

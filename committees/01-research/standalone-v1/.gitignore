@@ -1,0 +1,6 @@
+# Never commit research data, logins or backups
+data/
+*.xlsx
+*.db
+.venv/
+__pycache__/

@@ -1,0 +1,35 @@
+CCJE RESEARCH PLATFORM - INSTALLING ON THE DEAN'S COMPUTER
+==========================================================
+
+1. Make a folder where the program will live for good, for example:
+      C:\CCJE
+   (Not Downloads. All records are saved in this folder.)
+
+2. Copy the single file CCJE-Research-Platform.exe into that folder. That is all that is needed.
+
+3. Double-click CCJE-Research-Platform.exe.
+   - If Windows says "Windows protected your PC":
+        click "More info", then "Run anyway".
+   - If Windows Firewall asks, click "Cancel" or "Allow on private networks".
+     (Only needed if other computers will open it.)
+   - A black window opens, then the browser opens the platform.
+
+4. FIRST TIME ONLY: the page asks you to create the first account.
+   That account is the administrator. Pick a password of 10+ characters.
+   Use it to approve other people who press Register.
+
+5. Make a Desktop shortcut: right-click the .exe > Show more options >
+   Send to > Desktop (create shortcut).
+
+KEEP IN MIND
+- Leave the black window open while using the platform. Closing it stops it.
+- Records are in C:\CCJE\data . Copy that folder somewhere safe now and then (backup).
+- AI helper (optional, runs on this computer only, nothing goes online):
+  the first time you start the program it asks "Install it now?". Type Y and press Enter.
+  (To do it later: double-click Install-AI.bat if you have it, or run
+   CCJE-Research-Platform.exe ai-setup in Command Prompt.) It needs internet once. It installs Ollama,
+  picks an AI model that fits this computer, and downloads it (a few GB, be patient).
+  If it opens a web page instead, install Ollama from there, then double-click it again.
+  Then restart the platform and open "Ask AI".
+- To let other computers open it, double-click Start-for-other-computers.bat instead.
+- To update to a new version later: replace the .exe. Never delete the "data" folder.

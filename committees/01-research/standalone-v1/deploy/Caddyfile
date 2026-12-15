@@ -1,0 +1,7 @@
+# HTTPS in front of the platform, so passwords are never sent in plain text on the network.
+# Replace ccje.example.edu with the server's name. For a campus-only name, "tls internal" makes
+# Caddy issue its own certificate (browsers will warn once until the Dean installs Caddy's root cert).
+ccje.example.edu {
+    reverse_proxy 127.0.0.1:5000
+    # tls internal
+}
