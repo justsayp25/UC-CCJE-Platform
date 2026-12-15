@@ -5,17 +5,22 @@ Mockup canvas (private, owner only): https://claude.ai/artifact/KfE8ZBzDbGH3JxWo
 Source files for the screens are in [design/screens/](design/screens/). The logos are in [../assets/logos/](../assets/logos/).
 
 ## Screens
-The canvas has three sections. Source files are in [design/screens/](design/screens/).
-1. **Sign in and Dean overview:** `Signin` (create account with a UC email and code) and `Overview` (Dean and admin home).
-2. **Program workspace:** `Main` (Criminology program workspace, six sections) and `Workspace` (a Key Result Area page with the approval steps).
-3. **Committees:** one home screen per committee, named `<Committee>-Home.dc.html`: Research, Community-Extension, Alumni, Student-Development, Faculty-Development, Quality-Assurance, Other-Programs.
+The canvas has four sections. Source files are in [design/screens/](design/screens/).
+1. **Sign in and Dean overview:** `Signin` and `Overview`.
+2. **Program workspace:** `Main` (Criminology workspace) and `Workspace` (a Key Result Area page with the approval steps).
+3. **Research committee:** built from the existing Research app (`committees/01-research/standalone-v1`), so it follows what that app needs: `Research-Home` (overview with real counts), `Research-Records` (student research list with search, filters, Export PDF, Add record), `Research-Record` (record drawer with attachments, AI summary, approval steps, change request), `Research-AskAI` (local AI chat with cited sources), `Research-DataQuality` (missing fields).
+4. **Other committees:** one home screen each, `<Committee>-Home.dc.html`: Community-Extension, Alumni, Student-Development, Faculty-Development, Quality-Assurance, Other-Programs.
 
-Each committee home has stat cards, the five reports for the trimester with approval status, a chart, what the committee holds, and recent activity. Figures are samples, except the 117 Research titles.
+Research figures are real counts from the spreadsheet (81 student, 36 faculty research, 69 completed, 32 with a full-paper link, 25 defense entries, 0 abstracts). Titles, names, and rows are placeholders. Everything on the other screens is sample data.
+
+Every committee sidebar has the same shape: the committee's own sections, then Review (Approvals, Reports, Change requests), then Program workspace. The record drawer shows "Send change request" for non-admins, because only admins add, delete, and approve.
 
 Home screens differ by role:
 - Dean and admin: everything across the college (`Overview`).
 - Program Chair: only the committees under them (`Main`).
-- Committee head and faculty: their own committee (`<Committee>-Home`).
+- Committee head and faculty: their own committee.
+
+Faculty training moved from Research to Faculty Development, so it is not in the Research sidebar.
 
 Still to draw: a faculty view and the Forensic Science workspace. The structure is in [decisions.md](decisions.md).
 
