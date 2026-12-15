@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dean and admin overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#14201B;background:#F4F7F5}
+a{color:#145A3F;text-decoration:none}a:hover{color:#0F3D2E;text-decoration:underline}
+</style>
+</helmet>
+<div style="min-height:1080px;display:flex;flex-direction:column;background:#F4F7F5">
+  <header style="background:#0F3D2E;color:#fff;padding:14px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+    <div style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:6px 12px">
+      <img src="/_blob/17539647876a48ef36cb2cb094681e78" alt="University of the Cordilleras seal" style="height:44px;width:auto">
+      <img src="/_blob/ad85af22cf32c36eec94b25168d94b36" alt="CCJE seal" style="height:44px;width:auto">
+    </div>
+    <div style="flex:1 1 280px">
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;line-height:1.2">UC-CCJE Platform</div>
+      <div style="font-size:14px;color:#D6E6DD">College of Criminal Justice Education, University of the Cordilleras</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;font-size:14px">
+      <span style="background:#C9A227;color:#14201B;font-weight:600;border-radius:999px;padding:6px 14px">Dean / Admin</span>
+      <span style="color:#D6E6DD">name@uc email</span>
+    </div>
+  </header>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;padding:24px 32px;align-items:flex-start">
+    <nav aria-label="Main" style="flex:0 0 240px;background:#fff;border:1px solid #D6E0DA;border-radius:14px;padding:16px">
+      <a href="#" style="display:block;background:#145A3F;color:#fff;border-radius:8px;padding:10px 12px;font-weight:600;font-size:14px;margin-bottom:18px">College overview</a>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;color:#4A5A52;margin-bottom:6px">PROGRAMS</div>
+      <a href="Main.dc.html" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:#14201B">Criminology</a>
+      <a href="#" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:#14201B;margin-bottom:14px">Forensic Science</a>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;color:#4A5A52;margin-bottom:6px">COMMITTEES</div>
+      <sc-for list="{{names}}" as="n" hint-placeholder-count="7">
+        <a href="#" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:#14201B">{{n}}</a>
+      </sc-for>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;color:#4A5A52;margin:14px 0 6px">ADMIN</div>
+      <a href="#" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:#14201B">Users and roles</a>
+      <a href="#" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:#14201B">Audit log</a>
+      <a href="#" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:#14201B">Backups</a>
+    </nav>
+    <main style="flex:999 1 560px;min-width:0">
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;color:#4A5A52">COLLEGE OVERVIEW</div>
+      <h1 style="margin:4px 0 6px;font-family:'Space Grotesk',sans-serif;font-size:34px;line-height:1.15;color:#0F3D2E">Everything in CCJE</h1>
+      <p style="margin:0 0 16px;font-size:14px;color:#4A5A52;line-height:1.5">The Dean and admin see every program and committee. A Program Chair sees only the committees under them.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;font-size:14px">
+        <span style="background:#0F3D2E;color:#fff;border-radius:999px;padding:7px 14px;font-weight:600">All CCJE</span>
+        <span style="background:#fff;border:1px solid #D6E0DA;border-radius:999px;padding:6px 14px">Criminology</span>
+        <span style="background:#fff;border:1px solid #D6E0DA;border-radius:999px;padding:6px 14px">Forensic Science</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:22px">
+        <section style="flex:1.4 1 320px;background:#fff;border:1px solid #D6E0DA;border-radius:14px;padding:18px 20px">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#0F3D2E">Waiting for the Dean</div>
+          <p style="margin:6px 0 12px;font-size:14px;color:#4A5A52;line-height:1.5">Items that the committee head and Program Chair have approved appear here for final approval.</p>
+          <div style="background:#EEF3EF;border-radius:10px;padding:14px;font-size:14px;color:#0F3D2E">Nothing is waiting.</div>
+        </section>
+        <section style="flex:1 1 280px;background:#fff;border:1px solid #D6E0DA;border-radius:14px;padding:18px 20px">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#0F3D2E">Admin: system check</div>
+          <sc-for list="{{checks}}" as="c" hint-placeholder-count="3">
+            <div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:9px 0;border-top:1px solid #E3EAE5;margin-top:8px"><span>{{c.label}}</span><span style="color:#4A5A52">{{c.value}}</span></div>
+          </sc-for>
+        </section>
+      </div>
+      <h2 style="margin:0 0 10px;font-family:'Space Grotesk',sans-serif;font-size:20px;color:#0F3D2E">Committees</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px">
+        <sc-for list="{{committees}}" as="c" hint-placeholder-count="7">
+          <a href="#" style="display:block;background:#fff;border:1px solid #D6E0DA;border-radius:14px;padding:18px;color:#14201B;text-decoration:none">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+              <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#0F3D2E">{{c.name}}</span>
+              <span style="flex:0 0 auto;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:{{c.bg}};color:{{c.fg}}">{{c.tag}}</span>
+            </div>
+            <div style="font-size:13px;color:#4A5A52;margin:4px 0 12px">{{c.kra}}</div>
+            <div style="font-size:15px;font-weight:600">{{c.line}}</div>
+            <div style="font-size:12px;color:#4A5A52;margin-top:4px">{{c.src}}</div>
+          </a>
+        </sc-for>
+      </div>
+      <section style="margin-top:22px;background:#fff;border:1px solid #D6E0DA;border-radius:14px;padding:18px 20px">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#0F3D2E">Recent activity</div>
+        <p style="margin:6px 0 0;font-size:14px;color:#4A5A52">Submissions, approvals, and returns from every committee will appear here.</p>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const built = {tag:'Built',bg:'#145A3F',fg:'#fff'}, plan = {tag:'Planned',bg:'#EEF3EF',fg:'#0F3D2E'};
+    const c = (name,kra,t,line,src) => Object.assign({name,kra,line,src}, t);
+    return {
+      names: ['1. Research','2. Community Extension','3. Alumni','4. Student Development','5. Faculty Development','6. Quality Assurance','7. Other Programs'],
+      checks: [
+        {label:'Account requests',value:'None waiting'},
+        {label:'Last backup',value:'Not set up yet'},
+        {label:'Disk space',value:'Not checked yet'}
+      ],
+      committees: [
+        c('1. Research','Research and Publication',built,'81 student and 36 faculty research titles','From the current spreadsheet'),
+        c('2. Community Extension','Community and Linkages',plan,'Not built yet',''),
+        c('3. Alumni','Alumni, Tracer',plan,'Not built yet',''),
+        c('4. Student Development','Student Development Program',plan,'Not built yet',''),
+        c('5. Faculty Development','Faculty Development Program, faculty training',plan,'Not built yet',''),
+        c('6. Quality Assurance','Quality Assurance',plan,'Not built yet',''),
+        c('7. Other Programs','Internship, Library',plan,'Not built yet','')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
