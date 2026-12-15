@@ -4,23 +4,22 @@ Mockup canvas (private, owner only): https://claude.ai/artifact/KfE8ZBzDbGH3JxWo
 
 Source files for the screens are in [design/screens/](design/screens/). The logos are in [../assets/logos/](../assets/logos/).
 
-## Screens so far
-- **Overview:** the Dean and admin home. Shows every program and committee, what is waiting for the Dean, and an admin system check.
-- **Main:** the committee head view of a program workspace, with the six sections and an approval panel.
-- **Workspace:** a Key Result Area page (Alumni, 1st Trimester) with the approval steps.
-- **Signin:** create account with a UC email and a code.
+## Screens
+The canvas has three sections. Source files are in [design/screens/](design/screens/).
+1. **Sign in and Dean overview:** `Signin` (create account with a UC email and code) and `Overview` (Dean and admin home).
+2. **Program workspace:** `Main` (Criminology program workspace, six sections) and `Workspace` (a Key Result Area page with the approval steps).
+3. **Committees:** one home screen per committee, named `<Committee>-Home.dc.html`: Research, Community-Extension, Alumni, Student-Development, Faculty-Development, Quality-Assurance, Other-Programs.
 
-Statuses and names on the screens are samples only, except the 117 Research titles on the Overview.
+Each committee home has stat cards, the five reports for the trimester with approval status, a chart, what the committee holds, and recent activity. Figures are samples, except the 117 Research titles.
+
+Home screens differ by role:
+- Dean and admin: everything across the college (`Overview`).
+- Program Chair: only the committees under them (`Main`).
+- Committee head and faculty: their own committee (`<Committee>-Home`).
+
+Still to draw: a faculty view and the Forensic Science workspace. The structure is in [decisions.md](decisions.md).
 
 **Overview is the base screen.** Every committee session starts from `design/screens/Overview.dc.html` and the tokens in [../platform/design/tokens.css](../platform/design/tokens.css). A preview image is at [design/overview.png](design/overview.png).
-
-## Status
-Home screens differ by role:
-- Dean and admin: see everything across the college (Overview screen).
-- Program Chair: sees only the committees under them.
-- Committee head and faculty: see their own committee and program workspace.
-
-Still to draw: the Program Chair view, a faculty view, and the Forensic Science workspace. The structure is in [decisions.md](decisions.md).
 
 ## Design philosophy
 - **Calm and clear.** Pale green background, frosted white cards, lots of space. The college is the star, not the software.
