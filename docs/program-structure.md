@@ -1,6 +1,6 @@
 # Program Structure
 
-Source: handwritten note "Criminology Program". Each program (Criminology first) gets one workspace with these six sections. The sections sit on top of the committees, so a program workspace pulls from committee records instead of copying them.
+Source: handwritten note "Criminology Program". Each program (Criminology and Forensic Science) gets one workspace with these six sections. The sections sit on top of the committees, so a program workspace pulls from committee records instead of copying them.
 
 ## Diagram
 
@@ -65,23 +65,24 @@ Each trimester holds:
 | Research and Publication | 1. Research |
 | Community and Linkages | 2. Community Extension |
 | Alumni | 3. Alumni |
-| Tracer | 3. Alumni (assumed) |
+| Tracer | 3. Alumni  |
 | Student Development Program | 4. Student Development |
 | Faculty Development Program | 5. Faculty Development |
 | Quality Assurance | 6. Quality Assurance |
-| Internship | 7. Other Programs (assumed) |
-| Library | 7. Other Programs (assumed) |
+| Internship | 7. Other Programs  |
+| Library | 7. Other Programs  |
 
-## Assumptions to confirm
+## Confirmed (2026-12-15)
 
-- The trimester folders (Program of Action, AAR, Endterm Report, Communication Letter, Others) apply to every KRA, not only Alumni.
-- Tracer belongs with Alumni.
-- Internship and Library go under Other Programs, or should become their own committees.
-- The Program Chair validation flow applies to every item in the KRAs and PC's Corner.
+- The trimester folders (Program of Action, AAR, Endterm Report, Communication Letter, Others) apply to every KRA.
+- Tracer belongs with Alumni. Internship and Library go under Other Programs.
+- Faculty training belongs to Faculty Development, not Research.
+- Committee tasks in the Research app are treated as the Program of Action for now.
 - Endterm Requirements are submitted by each faculty member and checked by the Program Chair.
 
 ## Notes for building
 
 - The AY and trimester levels are the same everywhere, so build them once in `platform/` as a shared structure.
 - Documents are files. Records (faculty loadings, course offerings, KRA reports) are database entries with attached files.
-- Each program has its own Program Chair, so access is set per program.
+- Each program has its own Program Chair, so access is set per program. A Program Chair only sees the committees under them.
+- The Dean and admin see every program and committee.

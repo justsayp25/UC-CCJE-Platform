@@ -19,7 +19,7 @@ One private system for the college's committees, records, and reports. It starte
 ## Shared features
 
 - **Full papers database.** Complete papers are stored in the database, not just their records.
-- **Program Chair content validation.** Nothing is published until a Program Chair approves it. See [docs/content-validation.md](docs/content-validation.md).
+- **Approval before publishing.** Nothing is published until the committee head, Program Chair, and Dean approve it. See [docs/content-validation.md](docs/content-validation.md).
 - **Roles and approvals.** Only admins add, delete, and approve. Everyone else requests changes.
 - **Privacy first.** Private access only. AI runs locally, not on a cloud service.
 
@@ -42,7 +42,7 @@ UC-CCJE-Platform/
 
 ## Program workspaces
 
-Each program has a workspace: Academic Concerns, Documentation, Endterm Requirements, Forms and Templates, Key Result Areas, and PC's Corner. See [docs/program-structure.md](docs/program-structure.md).
+Each program (Criminology, Forensic Science) has a workspace: Academic Concerns, Documentation, Endterm Requirements, Forms and Templates, Key Result Areas, and PC's Corner. See [docs/program-structure.md](docs/program-structure.md).
 
 ## Hosting
 
