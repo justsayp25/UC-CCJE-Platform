@@ -13,7 +13,8 @@ Confirmed by Jesse on 2026-12-15 unless marked otherwise. Every session follows 
 
 ## Accounts
 - Users create their own accounts.
-- Planned: require a UC email address, verified by an emailed code. Sign-in with UC accounts can come later if UC IT approves it.
+- Now: accounts made by users, with a UC email address verified by an emailed code.
+- Later: migrate to sign-in with UC accounts, if UC IT approves it.
 
 ## Data
 - No data exists yet. The platform needs entry forms first.
@@ -22,13 +23,19 @@ Confirmed by Jesse on 2026-12-15 unless marked otherwise. Every session follows 
 
 ## Reports
 - All reports are in scope: Program of Action, AAR, Endterm Report, Communication Letter, Program Chair's Report, and others.
-- Official templates still need to be collected from each committee.
+- No official templates yet. The committees only provided the program flowchart. They will provide templates later.
+- Build reports as configurable templates, so official formats can be added without code changes.
+
+## People
+- Names of committee heads and the Program Chair are not available yet.
+- Build roles first (Admin, Dean, Program Chair, Committee Head, Faculty). Assign people in the admin screen later.
 
 ## Hosting
-- Now: the Dean's PC. Later: UC servers. See hosting.md.
+- Now: the Dean's PC (about 500 GB SSD). Later: UC servers. See hosting.md.
+- Keep files on disk and plan an external backup drive larger than the data.
 
-## Backend (proposed, awaiting confirmation)
-- A database (SQLite first, built so it can move to PostgreSQL) instead of spreadsheets.
+## Backend (confirmed 2026-12-15)
+- A database instead of spreadsheets: SQLite first, built so it can move to PostgreSQL when the platform moves to UC servers.
 - Spreadsheets stay as import and export only.
 
 ## Timeline
@@ -39,6 +46,9 @@ Confirmed by Jesse on 2026-12-15 unless marked otherwise. Every session follows 
 - Month 6: reports, templates, PDF export, local AI.
 - Month 7: pilot with real users, fixes, data entry.
 - Month 8: move to UC servers, training, handover.
+
+## Confidentiality
+- Jesse has a signed NDA for this work.
 
 ## Ownership
 - Committees have admin access. Jesse keeps access as the builder.
