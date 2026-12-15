@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Program workspace home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#14201B;background:#F4F7F5}
+a{color:#145A3F;text-decoration:none}a:hover{color:#0F3D2E;text-decoration:underline}
+</style>
+</helmet>
+<div style="min-height:900px;display:flex;flex-direction:column;background:#F4F7F5">
+  <header style="background:#0F3D2E;color:#fff;padding:14px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+    <div style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:6px 12px">
+      <img src="/_blob/17539647876a48ef36cb2cb094681e78" alt="University of the Cordilleras seal" style="height:44px;width:auto">
+      <img src="/_blob/ad85af22cf32c36eec94b25168d94b36" alt="CCJE seal" style="height:44px;width:auto">
+    </div>
+    <div style="flex:1 1 280px">
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;line-height:1.2">UC-CCJE Platform</div>
+      <div style="font-size:14px;color:#D6E6DD">College of Criminal Justice Education, University of the Cordilleras</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;font-size:14px">
+      <span style="background:#C9A227;color:#14201B;font-weight:600;border-radius:999px;padding:6px 14px">Committee Head</span>
+      <span style="color:#D6E6DD">name@uc email</span>
+    </div>
+  </header>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;padding:24px 32px;align-items:flex-start">
+    <nav aria-label="Committees" style="flex:0 0 240px;background:#fff;border:1px solid #D6E0DA;border-radius:14px;padding:16px">
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;color:#4A5A52;margin-bottom:10px">PROGRAM</div>
+      <a href="#" style="display:block;background:#145A3F;color:#fff;border-radius:8px;padding:10px 12px;font-weight:600;font-size:14px;margin-bottom:18px">Criminology workspace</a>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;color:#4A5A52;margin-bottom:6px">COMMITTEES</div>
+      <sc-for list="{{committees}}" as="c" hint-placeholder-count="7">
+        <a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:8px;font-size:14px;color:#14201B"><span>{{c.name}}</span><span style="font-size:11px;font-weight:600;color:#0F3D2E;background:#EEF3EF;border-radius:999px;padding:2px 8px">{{c.tag}}</span></a>
+      </sc-for>
+    </nav>
+    <main style="flex:999 1 560px;min-width:0">
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;color:#4A5A52">PROGRAM WORKSPACE</div>
+      <h1 style="margin:4px 0 14px;font-family:'Space Grotesk',sans-serif;font-size:34px;line-height:1.15;color:#0F3D2E">Criminology Program</h1>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px;font-size:14px">
+        <span style="color:#4A5A52;margin-right:4px">Academic year</span>
+        <span style="background:#0F3D2E;color:#fff;border-radius:999px;padding:7px 14px;font-weight:600">AY 2026-2027</span>
+        <span style="width:16px"></span>
+        <span style="background:#C9A227;color:#14201B;border-radius:999px;padding:7px 14px;font-weight:600">1st Trimester</span>
+        <span style="background:#fff;border:1px solid #D6E0DA;border-radius:999px;padding:6px 14px">2nd Trimester</span>
+        <span style="background:#fff;border:1px solid #D6E0DA;border-radius:999px;padding:6px 14px">3rd Trimester</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px">
+        <sc-for list="{{sections}}" as="s" hint-placeholder-count="6">
+          <a href="#" style="display:block;background:#fff;border:1px solid #D6E0DA;border-radius:14px;padding:18px;color:#14201B;text-decoration:none">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+              <span style="flex:0 0 34px;height:34px;border-radius:50%;background:#145A3F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px">{{s.n}}</span>
+              <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#0F3D2E">{{s.title}}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{s.items}}" as="i" hint-placeholder-count="3">
+                <span style="background:#EEF3EF;color:#0F3D2E;border-radius:8px;padding:5px 10px;font-size:13px">{{i}}</span>
+              </sc-for>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+      <section style="margin-top:22px;background:#fff;border:1px solid #D6E0DA;border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+        <div style="flex:1 1 260px">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#0F3D2E">Waiting for your approval</div>
+          <div style="font-size:14px;color:#4A5A52;margin-top:4px">Nothing is waiting on you. Items sent by faculty appear here, then go to the Dean.</div>
+        </div>
+        <a href="Workspace.dc.html" style="background:#145A3F;color:#fff;border-radius:10px;padding:11px 18px;font-weight:600;font-size:14px;text-decoration:none">See how approval works</a>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      committees: [
+        {name:'1. Research',tag:'Built'},{name:'2. Community Extension',tag:'Planned'},{name:'3. Alumni',tag:'Planned'},
+        {name:'4. Student Development',tag:'Planned'},{name:'5. Faculty Development',tag:'Planned'},
+        {name:'6. Quality Assurance',tag:'Planned'},{name:'7. Other Programs',tag:'Planned'}
+      ],
+      sections: [
+        {n:'1',title:'Academic Concerns',items:['AY','1st Trimester','2nd Trimester','3rd Trimester','School Calendar']},
+        {n:'2',title:'Documentation',items:['Minutes of Meetings','Others']},
+        {n:'3',title:'Endterm Requirements',items:['A folder for each Criminology faculty']},
+        {n:'4',title:'Forms and Templates',items:['Portfolio Templates','Others']},
+        {n:'5',title:'Key Result Areas',items:['Alumni','Community and Linkages','Faculty Development Program','Internship','Library','Quality Assurance','Research and Publication','Student Development Program','Tracer']},
+        {n:'6',title:"PC's Corner",items:["Program Chair's Report",'Course Offerings','Faculty Loadings','Memo']}
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

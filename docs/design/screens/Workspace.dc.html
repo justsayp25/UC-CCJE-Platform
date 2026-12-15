@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Key Result Area and approval flow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#14201B;background:#F4F7F5}
+a{color:#145A3F;text-decoration:none}a:hover{color:#0F3D2E;text-decoration:underline}
+</style>
+</helmet>
+<div style="min-height:820px;display:flex;flex-direction:column;background:#F4F7F5">
+  <header style="background:#0F3D2E;color:#fff;padding:14px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+    <div style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:6px 12px">
+      <img src="/_blob/17539647876a48ef36cb2cb094681e78" alt="University of the Cordilleras seal" style="height:44px;width:auto">
+      <img src="/_blob/ad85af22cf32c36eec94b25168d94b36" alt="CCJE seal" style="height:44px;width:auto">
+    </div>
+    <div style="flex:1 1 280px">
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;line-height:1.2">UC-CCJE Platform</div>
+      <div style="font-size:14px;color:#D6E6DD">College of Criminal Justice Education, University of the Cordilleras</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;font-size:14px">
+      <span style="background:#C9A227;color:#14201B;font-weight:600;border-radius:999px;padding:6px 14px">Committee Head</span>
+      <span style="color:#D6E6DD">name@uc email</span>
+    </div>
+  </header>
+  <main style="padding:24px 32px;max-width:1216px;width:100%;box-sizing:border-box;margin:0 auto">
+    <nav aria-label="Breadcrumb" style="font-size:14px;color:#4A5A52;display:flex;flex-wrap:wrap;gap:8px">
+      <a href="Main.dc.html">Criminology Program</a><span aria-hidden="true">/</span><span>Key Result Areas</span><span aria-hidden="true">/</span><span>Alumni</span><span aria-hidden="true">/</span><span>AY 2026-2027</span><span aria-hidden="true">/</span><span style="color:#14201B;font-weight:600">1st Trimester</span>
+    </nav>
+    <h1 style="margin:10px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:34px;line-height:1.15;color:#0F3D2E">Alumni: 1st Trimester</h1>
+    <p style="margin:0 0 22px;font-size:15px;color:#4A5A52">Every item goes to the committee head, then to the Dean, before it is published.</p>
+    <section aria-label="Approval steps" style="background:#fff;border:1px solid #D6E0DA;border-radius:14px;padding:20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+      <sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+        <div style="display:flex;align-items:center;gap:12px;flex:1 1 200px">
+          <span style="flex:0 0 38px;height:38px;border-radius:50%;background:{{st.bg}};color:{{st.fg}};display:flex;align-items:center;justify-content:center;font-weight:700">{{st.n}}</span>
+          <span><span style="display:block;font-weight:600;font-size:15px;color:#0F3D2E">{{st.title}}</span><span style="display:block;font-size:13px;color:#4A5A52">{{st.sub}}</span></span>
+        </div>
+      </sc-for>
+    </section>
+    <div style="margin:22px 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+      <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:20px;color:#0F3D2E">Items in this trimester</h2>
+      <span style="font-size:13px;color:#14201B;background:#FFF4CC;border:1px solid #C9A227;border-radius:8px;padding:5px 10px">Sample statuses, to show the layout</span>
+    </div>
+    <div style="background:#fff;border:1px solid #D6E0DA;border-radius:14px;overflow:hidden">
+      <sc-for list="{{items}}" as="it" hint-placeholder-count="5">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 20px;border-top:{{it.border}}">
+          <div style="flex:1 1 240px">
+            <div style="font-weight:600;font-size:16px">{{it.name}}</div>
+            <div style="font-size:13px;color:#4A5A52;margin-top:2px">{{it.note}}</div>
+          </div>
+          <span style="background:{{it.bg}};color:{{it.fg}};border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600">{{it.status}}</span>
+          <a href="#" style="background:{{it.btnBg}};color:{{it.btnFg}};border:1px solid #145A3F;border-radius:10px;padding:9px 16px;font-weight:600;font-size:14px;text-decoration:none;min-width:76px;text-align:center;box-sizing:border-box">{{it.btn}}</a>
+        </div>
+      </sc-for>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const done = {bg:'#145A3F',fg:'#fff'}, now = {bg:'#C9A227',fg:'#14201B'}, wait = {bg:'#EEF3EF',fg:'#0F3D2E'};
+    const s = (n,title,sub,c) => ({n,title,sub,bg:c.bg,fg:c.fg});
+    const row = (name,note,status,c,btn,primary,first) => ({name,note,status,bg:c.bg,fg:c.fg,btn,btnBg:primary?'#145A3F':'#fff',btnFg:primary?'#fff':'#145A3F',border:first?'none':'1px solid #D6E0DA'});
+    const pub = {bg:'#145A3F',fg:'#fff'}, head = {bg:'#C9A227',fg:'#14201B'}, none = {bg:'#EEF3EF',fg:'#4A5A52'}, ret = {bg:'#FBE9E7',fg:'#8A2A1E'};
+    return {
+      steps: [
+        s('1','Faculty submits','Uploads the file or fills the form',done),
+        s('2','Committee head','Approves or returns with comments',now),
+        s('3','Dean','Gives the final approval',wait),
+        s('4','Published','Visible to the program',wait)
+      ],
+      items: [
+        row('Program of Action','One file or form','Published',pub,'Open',false,true),
+        row('AAR','After Activity Report','With committee head',head,'Review',true,false),
+        row('Endterm Report','Nothing submitted yet','Not submitted',none,'Upload',true,false),
+        row('Communication Letter','Returned: add the signed copy','Returned',ret,'Open',false,false),
+        row('Others','Nothing submitted yet','Not submitted',none,'Upload',true,false)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
