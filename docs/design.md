@@ -6,14 +6,14 @@ Source files for the screens are in [design/screens/](design/screens/). The logo
 
 ## Screens
 The canvas has four sections. Source files are in [design/screens/](design/screens/).
-1. **Sign in and Dean overview:** `Signin` and `Overview`.
+1. **Sign in, Dean overview, and the pinned AI:** `Signin`, `Overview`, and `Locard-Panel` (the AI panel that opens from the button on every screen, see [ai-assistant.md](ai-assistant.md)).
 2. **Program workspace:** `Main` (Criminology workspace) and `Workspace` (a Key Result Area page with the approval steps).
-3. **Research committee:** built from the existing Research app (`committees/01-research/standalone-v1`), so it follows what that app needs: `Research-Home` (overview with real counts), `Research-Records` (student research list with search, filters, Export PDF, Add record), `Research-Record` (record drawer with attachments, AI summary, approval steps, change request), `Research-AskAI` (local AI chat with cited sources), `Research-DataQuality` (missing fields).
+3. **Research committee:** built from the existing Research app (`committees/01-research/standalone-v1`), so it follows what that app needs: `Research-Home` (overview with real counts), `Research-Records` (student research list with search, filters, Export PDF, Add record), `Research-Record` (record drawer with attachments, AI summary, approval steps, change request), `Research-AskAI` (the full-page Locard chat with cited sources), `Research-DataQuality` (missing fields).
 4. **Other committees:** one home screen each, `<Committee>-Home.dc.html`: Community-Extension, Alumni, Student-Development, Faculty-Development, Quality-Assurance, Other-Programs.
 
-Research figures are real counts from the spreadsheet (81 student, 36 faculty research, 69 completed, 32 with a full-paper link, 25 defense entries, 0 abstracts). Titles, names, and rows are placeholders. Everything on the other screens is sample data.
+The Research overview uses the same patterns as the Dean overview: stat cards with rings, donuts, bars, approval flow, activity. Research figures are real counts from the spreadsheet (81 student, 36 faculty research, 69 completed, 32 with a full-paper link, 25 defense entries, 0 abstracts). Titles, names, and rows are placeholders. Everything on the other screens is sample data.
 
-Every committee sidebar has the same shape: the committee's own sections, then Review (Approvals, Reports, Change requests), then Program workspace. The record drawer shows "Send change request" for non-admins, because only admins add, delete, and approve.
+Each committee shapes its own sidebar to its needs. Keep the same style (grouped labels, icons, green active item). The record drawer shows "Send change request" for non-admins, because only admins add, delete, and approve.
 
 Home screens differ by role:
 - Dean and admin: everything across the college (`Overview`).
