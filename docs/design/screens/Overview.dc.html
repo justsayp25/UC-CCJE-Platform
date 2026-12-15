@@ -11,107 +11,155 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:#14201B;background:#F4F7F5}
-a{color:#145A3F;text-decoration:none}a:hover{color:#0F3D2E;text-decoration:underline}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#14201B}
+a{color:inherit;text-decoration:none}
+.page{min-height:1500px;display:flex;flex-wrap:wrap;gap:20px;padding:20px;box-sizing:border-box;background:radial-gradient(900px 500px at 0% 0%,#DCEFE5 0,transparent 60%),radial-gradient(800px 500px at 100% 20%,#F3EBCB 0,transparent 55%),#EEF4F0}
+.side{flex:0 0 232px;align-self:flex-start;position:sticky;top:20px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 30px rgba(15,61,46,.08);border-radius:22px;padding:18px 14px;box-sizing:border-box}
+.logos{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid #E1EAE4;border-radius:14px;padding:8px}
+.logos img{height:42px;width:auto}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#0F3D2E;margin:14px 6px 0}
+.brand span{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:11px;letter-spacing:.06em;color:#4A5A52;margin-top:2px}
+.grp{font-size:11px;font-weight:600;letter-spacing:.09em;color:#4A5A52;margin:18px 10px 6px}
+.nv{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;font-size:14px;color:#2B3A33;transition:background .2s,transform .2s}
+.nv:hover{background:#E6F0EA;transform:translateX(2px)}
+.nv.on{background:#145A3F;color:#fff;box-shadow:0 6px 16px rgba(20,90,63,.28)}
+.nv em{margin-left:auto;font-style:normal;font-size:11px;font-weight:600;background:#C9A227;color:#14201B;border-radius:999px;padding:2px 8px}
+.tag{margin:22px 8px 0;font-family:'Space Grotesk',sans-serif;font-size:14px;line-height:1.45;color:#145A3F}
+.main{flex:1 1 640px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.search{flex:1 1 280px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.75);border:1px solid #DCE7E0;border-radius:14px;padding:0 14px;height:48px;color:#4A5A52;font-size:14px;box-shadow:0 4px 18px rgba(15,61,46,.05)}
+.search kbd{margin-left:auto;font:600 11px Inter,sans-serif;background:#EAF1EC;border-radius:6px;padding:3px 7px;color:#2B3A33}
+.ib{position:relative;width:48px;height:48px;display:grid;place-items:center;background:rgba(255,255,255,.75);border:1px solid #DCE7E0;border-radius:14px;color:#0F3D2E;cursor:pointer}
+.ib i{position:absolute;top:11px;right:12px;width:9px;height:9px;border-radius:50%;background:#C9A227;border:2px solid #fff}
+.me{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.75);border:1px solid #DCE7E0;border-radius:14px;padding:0 12px;height:48px;font-size:13px}
+.av{width:32px;height:32px;border-radius:50%;background:#0F3D2E;color:#fff;display:grid;place-items:center;font-weight:600;font-size:12px}
+.me b{display:block;font-weight:600}.me span{color:#4A5A52;font-size:12px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:38px;line-height:1.1;color:#0F3D2E}
+.sub{margin:6px 0 0;font-size:14px;color:#4A5A52}
+.sel{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.8);border:1px solid #DCE7E0;border-radius:12px;padding:0 12px;height:42px;font:500 13px Inter,sans-serif;color:#14201B;cursor:pointer}
+.sample{display:inline-flex;align-items:center;gap:6px;background:#FFF6D8;border:1px solid #E8D58A;color:#5A4600;font-size:12px;font-weight:600;border-radius:999px;padding:4px 11px;margin-left:10px;vertical-align:middle}
+.card{background:rgba(255,255,255,.74);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 28px rgba(15,61,46,.07);border-radius:20px;padding:20px;box-sizing:border-box;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,61,46,.12)}
+.ct{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ct h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:18px;color:#0F3D2E}
+.ct a{font-size:12px;font-weight:600;color:#145A3F;display:flex;align-items:center;gap:4px}
+.ct .mini{font-size:12px;color:#2B3A33;background:#EAF1EC;border-radius:8px;padding:5px 10px;font-weight:500}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:18px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.kpi{position:relative;min-height:150px}
+.kic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#E3F0E9;color:#145A3F}
+.kl{margin-top:12px;font-size:13px;color:#4A5A52}
+.kv{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;color:#0F3D2E;line-height:1.15}
+.kt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:#14201B;margin-top:2px}.kt span{font-weight:600;color:#145A3F}.kt em{font-style:normal;color:#4A5A52}
+.ksp{position:absolute;right:16px;top:18px}
+.th,.tr{display:grid;grid-template-columns:minmax(150px,1.6fr) 56px minmax(110px,1.3fr) 72px;gap:12px;align-items:center;padding:10px 6px}
+.th{font-size:12px;color:#4A5A52;font-weight:600;border-bottom:1px solid #E1EAE4}
+.tr{border-bottom:1px solid #EDF2EF;border-radius:10px;transition:background .2s}.tr:hover{background:#EEF6F1}
+.tn{font-weight:600;font-size:14px}.tk{font-size:12px;color:#4A5A52}
+.num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px}
+.barw{display:flex;align-items:center;gap:8px;font-size:12px;color:#2B3A33}
+.bar{flex:1;height:9px;border-radius:9px;background:#E3ECE6;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2F8F6B,#145A3F);transform-origin:left;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d) + 300ms)}
+.pill{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:#E8EFEA;color:#2B3A33;text-align:center}
+.pill.built{background:#145A3F;color:#fff}
+.lgd{display:flex;gap:16px;font-size:12px;color:#2B3A33;margin-bottom:6px}.lgd span{display:flex;align-items:center;gap:6px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dn{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.lg{display:flex;align-items:center;gap:8px;font-size:13px;margin:7px 0;min-width:190px}.lg b{margin-left:auto;font-weight:600}
+.wi{display:flex;align-items:center;gap:12px;background:#FFF8E1;border-radius:14px;padding:10px 12px;margin-bottom:8px;transition:transform .2s}.wi:hover{transform:translateX(3px)}
+.wic{flex:0 0 36px;height:36px;border-radius:11px;background:#fff;display:grid;place-items:center;color:#145A3F}
+.wt{flex:1;min-width:0}.wt b{display:block;font-size:13px;font-weight:600}.wt span{font-size:12px;color:#4A5A52}
+.wi em{font-style:normal;font-size:11px;color:#5A4600;font-weight:600;text-align:right;max-width:74px}
+.flow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:4px 0}
+.fs{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:104px;text-align:center;animation:rise .6s both;animation-delay:calc(var(--i)*120ms + 400ms)}
+.fc{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#0F3D2E;box-shadow:0 8px 18px rgba(15,61,46,.15);margin-bottom:6px}
+.fs:nth-child(9) .fc{color:#fff}
+.fs b{font-size:14px}.fs span{font-size:12px;color:#4A5A52}.fs strong{font-family:'Space Grotesk',sans-serif;font-size:20px;color:#0F3D2E}
+.fa{flex:1 1 40px;display:flex;justify-content:center}.dash{animation:march 1.2s linear infinite}
+.vbars{display:flex;align-items:flex-end;gap:12px;height:230px;padding-top:6px}
+.vc{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;min-width:0}
+.vtrack{flex:1;width:100%;max-width:46px;display:flex;align-items:flex-end;background:#EEF3EF;border-radius:10px;overflow:hidden}
+.vtrack i{display:block;width:100%;border-radius:10px 10px 0 0;transform-origin:bottom;animation:growy 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d) + 400ms)}
+.vv{font-size:12px;font-weight:600}.vl{font-size:11px;color:#4A5A52;text-align:center}
+.ai{display:flex;gap:12px;align-items:center;padding:9px 6px;border-bottom:1px solid #EDF2EF;animation:rise .5s both;animation-delay:calc(var(--i)*90ms + 500ms)}
+.aic{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#0F3D2E}
+.ai b{display:block;font-size:13px;font-weight:600}.ai span{font-size:12px;color:#4A5A52}
+.rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*80ms)}
+.tr,.wi{animation:rise .5s both;animation-delay:calc(var(--i)*70ms + 250ms)}
+.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:line 1.8s .3s ease forwards}.ln.l2{animation-delay:.6s}
+.fade{animation:fade 1.2s .8s both}.fade.late{animation-delay:1.9s}
+.pulse{transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}
+.seg{animation:ring 1.3s cubic-bezier(.2,.7,.2,1) both}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#145A3F;background:#E3F0E9;border-radius:999px;padding:4px 11px}.live i{width:8px;height:8px;border-radius:50%;background:#2F8F6B;animation:ping 1.6s ease-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes growy{from{transform:scaleY(0)}}
+@keyframes line{to{stroke-dashoffset:0}}
+@keyframes ring{from{stroke-dasharray:0 var(--c)}}
+@keyframes march{to{stroke-dashoffset:-18}}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln{stroke-dashoffset:0}}
 </style>
 </helmet>
-<div style="min-height:1080px;display:flex;flex-direction:column;background:#F4F7F5">
-  <header style="background:#0F3D2E;color:#fff;padding:14px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
-    <div style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:6px 12px">
-      <img src="/_blob/17539647876a48ef36cb2cb094681e78" alt="University of the Cordilleras seal" style="height:44px;width:auto">
-      <img src="/_blob/ad85af22cf32c36eec94b25168d94b36" alt="CCJE seal" style="height:44px;width:auto">
-    </div>
-    <div style="flex:1 1 280px">
-      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;line-height:1.2">UC-CCJE Platform</div>
-      <div style="font-size:14px;color:#D6E6DD">College of Criminal Justice Education, University of the Cordilleras</div>
-    </div>
-    <div style="display:flex;align-items:center;gap:10px;font-size:14px">
-      <span style="background:#C9A227;color:#14201B;font-weight:600;border-radius:999px;padding:6px 14px">Dean / Admin</span>
-      <span style="color:#D6E6DD">name@uc email</span>
-    </div>
-  </header>
-  <div style="display:flex;flex-wrap:wrap;gap:24px;padding:24px 32px;align-items:flex-start">
-    <nav aria-label="Main" style="flex:0 0 240px;background:#fff;border:1px solid #D6E0DA;border-radius:14px;padding:16px">
-      <a href="#" style="display:block;background:#145A3F;color:#fff;border-radius:8px;padding:10px 12px;font-weight:600;font-size:14px;margin-bottom:18px">College overview</a>
-      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;color:#4A5A52;margin-bottom:6px">PROGRAMS</div>
-      <a href="Main.dc.html" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:#14201B">Criminology</a>
-      <a href="#" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:#14201B;margin-bottom:14px">Forensic Science</a>
-      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;color:#4A5A52;margin-bottom:6px">COMMITTEES</div>
-      <sc-for list="{{names}}" as="n" hint-placeholder-count="7">
-        <a href="#" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:#14201B">{{n}}</a>
-      </sc-for>
-      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;color:#4A5A52;margin:14px 0 6px">ADMIN</div>
-      <a href="#" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:#14201B">Users and roles</a>
-      <a href="#" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:#14201B">Audit log</a>
-      <a href="#" style="display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:#14201B">Backups</a>
-    </nav>
-    <main style="flex:999 1 560px;min-width:0">
-      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;color:#4A5A52">COLLEGE OVERVIEW</div>
-      <h1 style="margin:4px 0 6px;font-family:'Space Grotesk',sans-serif;font-size:34px;line-height:1.15;color:#0F3D2E">Everything in CCJE</h1>
-      <p style="margin:0 0 16px;font-size:14px;color:#4A5A52;line-height:1.5">The Dean and admin see every program and committee. A Program Chair sees only the committees under them.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;font-size:14px">
-        <span style="background:#0F3D2E;color:#fff;border-radius:999px;padding:7px 14px;font-weight:600">All CCJE</span>
-        <span style="background:#fff;border:1px solid #D6E0DA;border-radius:999px;padding:6px 14px">Criminology</span>
-        <span style="background:#fff;border:1px solid #D6E0DA;border-radius:999px;padding:6px 14px">Forensic Science</span>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:22px">
-        <section style="flex:1.4 1 320px;background:#fff;border:1px solid #D6E0DA;border-radius:14px;padding:18px 20px">
-          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#0F3D2E">Waiting for the Dean</div>
-          <p style="margin:6px 0 12px;font-size:14px;color:#4A5A52;line-height:1.5">Items that the committee head and Program Chair have approved appear here for final approval.</p>
-          <div style="background:#EEF3EF;border-radius:10px;padding:14px;font-size:14px;color:#0F3D2E">Nothing is waiting.</div>
-        </section>
-        <section style="flex:1 1 280px;background:#fff;border:1px solid #D6E0DA;border-radius:14px;padding:18px 20px">
-          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#0F3D2E">Admin: system check</div>
-          <sc-for list="{{checks}}" as="c" hint-placeholder-count="3">
-            <div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:9px 0;border-top:1px solid #E3EAE5;margin-top:8px"><span>{{c.label}}</span><span style="color:#4A5A52">{{c.value}}</span></div>
-          </sc-for>
-        </section>
-      </div>
-      <h2 style="margin:0 0 10px;font-family:'Space Grotesk',sans-serif;font-size:20px;color:#0F3D2E">Committees</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px">
-        <sc-for list="{{committees}}" as="c" hint-placeholder-count="7">
-          <a href="#" style="display:block;background:#fff;border:1px solid #D6E0DA;border-radius:14px;padding:18px;color:#14201B;text-decoration:none">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
-              <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#0F3D2E">{{c.name}}</span>
-              <span style="flex:0 0 auto;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:{{c.bg}};color:{{c.fg}}">{{c.tag}}</span>
-            </div>
-            <div style="font-size:13px;color:#4A5A52;margin:4px 0 12px">{{c.kra}}</div>
-            <div style="font-size:15px;font-weight:600">{{c.line}}</div>
-            <div style="font-size:12px;color:#4A5A52;margin-top:4px">{{c.src}}</div>
-          </a>
-        </sc-for>
-      </div>
-      <section style="margin-top:22px;background:#fff;border:1px solid #D6E0DA;border-radius:14px;padding:18px 20px">
-        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#0F3D2E">Recent activity</div>
-        <p style="margin:6px 0 0;font-size:14px;color:#4A5A52">Submissions, approvals, and returns from every committee will appear here.</p>
-      </section>
-    </main>
+<div class="page">
+ <nav class="side" aria-label="Main">
+  <div class="logos"><img src="/_blob/17539647876a48ef36cb2cb094681e78" alt="University of the Cordilleras seal"><img src="/_blob/ad85af22cf32c36eec94b25168d94b36" alt="CCJE seal"></div>
+  <div class="brand">UC-CCJE Platform<span>COLLEGE OF CRIMINAL JUSTICE EDUCATION</span></div>
+  <div class="grp">WORKSPACE</div>
+  <a href="#" class="nv on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Overview</span></a><a href="Main.dc.html" class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Criminology</span></a><a href="#" class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2"/><path d="M8.5 2h7"/></svg><span>Forensic Science</span></a><a href="#" class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Committees</span></a><a href="#" class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Approvals</span><em>14</em></a><a href="#" class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Reports</span></a>
+  <div class="grp">ADMIN</div>
+  <a href="#" class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Users and roles</span></a><a href="#" class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Audit log</span></a><a href="#" class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg><span>Backups</span></a>
+  <div class="tag">Private to CCJE.<br>AI runs on our own machine.</div>
+ </nav>
+ <div class="main">
+  <div class="top">
+   <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search records, papers, committees</span><kbd>Ctrl K</kbd></div>
+   <button class="ib" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></button>
+   <div class="me"><div class="av">DA</div><div><b>Dean / Admin</b><span>Sees every program and committee</span></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
   </div>
+  <div class="head">
+   <div><h1>College Overview<span class="sample">Sample figures, Research titles are real</span></h1><p class="sub">Every program and committee in CCJE, in one place.</p></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="sel">All CCJE<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="sel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>AY 2026-2027, 2nd Trimester<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </div>
+  <div class="g4"><div class="card kpi rise" style="--i:0"><div class="kic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div class="kl">Research titles</div><div class="kv">117</div><div class="kt"><span>81 student · 36 faculty</span><em>From the spreadsheet</em></div><div class="ksp"><svg viewBox="0 0 60 30" width="84" height="40" aria-hidden="true"><path class="ln" pathLength="1" d="M0.0,26.0 C1.7,25.3 6.7,22.0 10.0,21.6 C13.3,21.2 16.7,24.5 20.0,23.8 C23.3,23.1 26.7,18.7 30.0,17.2 C33.3,15.7 36.7,16.5 40.0,15.0 C43.3,13.5 46.7,10.2 50.0,8.4 C53.3,6.6 58.3,4.7 60.0,4.0" fill="none" stroke="#145A3F" stroke-width="2.5" stroke-linecap="round"/></svg></div></div><div class="card kpi rise" style="--i:1"><div class="kic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div class="kl">Waiting for approval</div><div class="kv">14</div><div class="kt"><span>+3 this week</span><em>Sample</em></div><div class="ksp"><svg viewBox="0 0 60 30" width="84" height="40" aria-hidden="true"><path class="ln" pathLength="1" d="M0.0,26.0 C1.7,25.6 6.7,25.2 10.0,23.6 C13.3,21.9 16.7,17.0 20.0,16.2 C23.3,15.4 26.7,19.5 30.0,18.7 C33.3,17.9 36.7,13.0 40.0,11.3 C43.3,9.7 46.7,10.1 50.0,8.9 C53.3,7.7 58.3,4.8 60.0,4.0" fill="none" stroke="#C9A227" stroke-width="2.5" stroke-linecap="round"/></svg></div></div><div class="card kpi rise" style="--i:2"><div class="kic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div><div class="kl">Approved this trimester</div><div class="kv">86%</div><div class="kt"><span>+4.2% vs last</span><em>Sample</em></div><div class="ksp"><svg viewBox="0 0 60 30" width="84" height="40" aria-hidden="true"><path class="ln" pathLength="1" d="M0.0,26.0 C1.7,25.2 6.7,22.3 10.0,20.9 C13.3,19.5 16.7,18.7 20.0,17.5 C23.3,16.4 26.7,15.3 30.0,14.2 C33.3,13.0 36.7,11.9 40.0,10.8 C43.3,9.6 46.7,8.5 50.0,7.4 C53.3,6.3 58.3,4.6 60.0,4.0" fill="none" stroke="#145A3F" stroke-width="2.5" stroke-linecap="round"/></svg></div></div><div class="card kpi rise" style="--i:3"><div class="kic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="kl">Active accounts</div><div class="kv">42</div><div class="kt"><span>+6 this month</span><em>Sample</em></div><div class="ksp"><svg viewBox="0 0 60 30" width="84" height="40" aria-hidden="true"><path class="ln" pathLength="1" d="M0.0,26.0 C1.7,25.3 6.7,23.2 10.0,22.0 C13.3,20.8 16.7,20.2 20.0,19.0 C23.3,17.8 26.7,16.2 30.0,15.0 C33.3,13.8 36.7,13.3 40.0,12.0 C43.3,10.7 46.7,8.3 50.0,7.0 C53.3,5.7 58.3,4.5 60.0,4.0" fill="none" stroke="#145A3F" stroke-width="2.5" stroke-linecap="round"/></svg></div></div></div>
+  <div class="g2">
+   <section class="card rise" style="--i:4"><div class="ct"><h2>Committees</h2><a href="#">View all <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="th"><span>Committee</span><span>Records</span><span>Reports filed</span><span>Status</span></div><a href="#" class="tr" style="--i:0"><div><div class="tn">1. Research</div><div class="tk">Research and Publication</div></div><div class="num">117</div><div class="barw"><div class="bar"><i style="width:92%;--d:0ms"></i></div><span>92%</span></div><span class="pill built">Built</span></a><a href="#" class="tr" style="--i:1"><div><div class="tn">2. Community Extension</div><div class="tk">Community and Linkages</div></div><div class="num">48</div><div class="barw"><div class="bar"><i style="width:64%;--d:80ms"></i></div><span>64%</span></div><span class="pill">Planned</span></a><a href="#" class="tr" style="--i:2"><div><div class="tn">3. Alumni</div><div class="tk">Alumni, Tracer</div></div><div class="num">63</div><div class="barw"><div class="bar"><i style="width:78%;--d:160ms"></i></div><span>78%</span></div><span class="pill">Planned</span></a><a href="#" class="tr" style="--i:3"><div><div class="tn">4. Student Development</div><div class="tk">Student Development Program</div></div><div class="num">39</div><div class="barw"><div class="bar"><i style="width:51%;--d:240ms"></i></div><span>51%</span></div><span class="pill">Planned</span></a><a href="#" class="tr" style="--i:4"><div><div class="tn">5. Faculty Development</div><div class="tk">Faculty Development, training</div></div><div class="num">41</div><div class="barw"><div class="bar"><i style="width:70%;--d:320ms"></i></div><span>70%</span></div><span class="pill">Planned</span></a><a href="#" class="tr" style="--i:5"><div><div class="tn">6. Quality Assurance</div><div class="tk">Accreditation, Center of Excellence</div></div><div class="num">27</div><div class="barw"><div class="bar"><i style="width:44%;--d:400ms"></i></div><span>44%</span></div><span class="pill">Planned</span></a><a href="#" class="tr" style="--i:6"><div><div class="tn">7. Other Programs</div><div class="tk">Internship, Library</div></div><div class="num">22</div><div class="barw"><div class="bar"><i style="width:58%;--d:480ms"></i></div><span>58%</span></div><span class="pill">Planned</span></a></section>
+   <section class="card rise" style="--i:5"><div class="ct"><h2>Submissions and approvals</h2><span class="mini">This trimester</span></div>
+    <div class="lgd"><span><i class="dot" style="background:#145A3F"></i>Submitted</span><span><i class="dot" style="background:#C9A227"></i>Approved</span></div><svg viewBox="0 0 600 236" width="100%" role="img" aria-label="Weekly submissions and approvals over the trimester, both rising">
+<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F8F6B" stop-opacity=".28"/><stop offset="1" stop-color="#2F8F6B" stop-opacity="0"/></linearGradient></defs>
+<line x1="44" x2="580" y1="204.0" y2="204.0" stroke="#DCE7E0" stroke-dasharray="3 4"/><text x="34" y="208.0" text-anchor="end" font-size="11" fill="#4A5A52">0</text><line x1="44" x2="580" y1="157.0" y2="157.0" stroke="#DCE7E0" stroke-dasharray="3 4"/><text x="34" y="161.0" text-anchor="end" font-size="11" fill="#4A5A52">10</text><line x1="44" x2="580" y1="110.0" y2="110.0" stroke="#DCE7E0" stroke-dasharray="3 4"/><text x="34" y="114.0" text-anchor="end" font-size="11" fill="#4A5A52">20</text><line x1="44" x2="580" y1="63.0" y2="63.0" stroke="#DCE7E0" stroke-dasharray="3 4"/><text x="34" y="67.0" text-anchor="end" font-size="11" fill="#4A5A52">30</text><line x1="44" x2="580" y1="16.0" y2="16.0" stroke="#DCE7E0" stroke-dasharray="3 4"/><text x="34" y="20.0" text-anchor="end" font-size="11" fill="#4A5A52">40</text><text x="44.0" y="226" text-anchor="middle" font-size="11" fill="#4A5A52">W1</text><text x="141.5" y="226" text-anchor="middle" font-size="11" fill="#4A5A52">W3</text><text x="238.9" y="226" text-anchor="middle" font-size="11" fill="#4A5A52">W5</text><text x="336.4" y="226" text-anchor="middle" font-size="11" fill="#4A5A52">W7</text><text x="433.8" y="226" text-anchor="middle" font-size="11" fill="#4A5A52">W9</text><text x="531.3" y="226" text-anchor="middle" font-size="11" fill="#4A5A52">W11</text>
+<path class="fade" d="M44.0,175.8 C52.1,173.5 76.5,163.3 92.7,161.7 C109.0,160.1 125.2,170.3 141.5,166.4 C157.7,162.5 173.9,141.3 190.2,138.2 C206.4,135.1 222.7,150.7 238.9,147.6 C255.2,144.5 271.4,122.5 287.6,119.4 C303.9,116.3 320.1,131.9 336.4,128.8 C352.6,125.7 368.8,103.7 385.1,100.6 C401.3,97.5 417.6,113.9 433.8,110.0 C450.1,106.1 466.3,80.2 482.5,77.1 C498.8,74.0 515.0,94.3 531.3,91.2 C547.5,88.1 571.9,63.8 580.0,58.3 L580,204 L44,204 Z" fill="url(#ga)"/>
+<path class="ln" pathLength="1" d="M44.0,175.8 C52.1,173.5 76.5,163.3 92.7,161.7 C109.0,160.1 125.2,170.3 141.5,166.4 C157.7,162.5 173.9,141.3 190.2,138.2 C206.4,135.1 222.7,150.7 238.9,147.6 C255.2,144.5 271.4,122.5 287.6,119.4 C303.9,116.3 320.1,131.9 336.4,128.8 C352.6,125.7 368.8,103.7 385.1,100.6 C401.3,97.5 417.6,113.9 433.8,110.0 C450.1,106.1 466.3,80.2 482.5,77.1 C498.8,74.0 515.0,94.3 531.3,91.2 C547.5,88.1 571.9,63.8 580.0,58.3" fill="none" stroke="#145A3F" stroke-width="3" stroke-linecap="round"/>
+<path class="ln l2" pathLength="1" d="M44.0,189.9 C52.1,188.3 76.5,182.8 92.7,180.5 C109.0,178.2 125.2,178.9 141.5,175.8 C157.7,172.7 173.9,164.8 190.2,161.7 C206.4,158.6 222.7,159.3 238.9,157.0 C255.2,154.7 271.4,150.7 287.6,147.6 C303.9,144.5 320.1,140.5 336.4,138.2 C352.6,135.8 368.8,135.8 385.1,133.5 C401.3,131.2 417.6,128.0 433.8,124.1 C450.1,120.2 466.3,113.9 482.5,110.0 C498.8,106.1 515.0,104.5 531.3,100.6 C547.5,96.7 571.9,88.8 580.0,86.5" fill="none" stroke="#C9A227" stroke-width="3" stroke-linecap="round"/>
+<g class="fade late"><circle class="pulse" cx="482.5" cy="77.1" r="6" fill="none" stroke="#145A3F" stroke-width="2"/><circle cx="482.5" cy="77.1" r="5" fill="#fff" stroke="#145A3F" stroke-width="3"/>
+<rect x="390.5" y="7.1" width="100" height="54" rx="10" fill="#fff" stroke="#D6E0DA"/>
+<text x="400.5" y="27.1" font-size="12" font-weight="600" fill="#14201B">Week 10</text>
+<circle cx="402.5" cy="41.1" r="4" fill="#145A3F"/><text x="410.5" y="45.1" font-size="11" fill="#14201B">Submitted 27</text>
+<circle cx="402.5" cy="55.1" r="4" fill="#C9A227"/><text x="410.5" y="59.1" font-size="11" fill="#14201B">Approved 20</text></g>
+</svg></section>
+  </div>
+  <div class="g3">
+   <section class="card rise" style="--i:6"><div class="ct"><h2>Approval stages</h2><span class="mini">All records</span></div><div class="dn"><svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Records by approval stage"><g transform="rotate(-90 70 70)"><circle cx="70" cy="70" r="52" fill="none" stroke="#E6EEE9" stroke-width="16"/><circle class="seg" cx="70" cy="70" r="52" fill="none" stroke="#0F3D2E" stroke-width="16" stroke-dasharray="220.17 106.55" stroke-dashoffset="0.00" style="--c:326.73"/><circle class="seg" cx="70" cy="70" r="52" fill="none" stroke="#C9A227" stroke-width="16" stroke-dasharray="20.87 305.85" stroke-dashoffset="-222.17" style="--c:326.73"/><circle class="seg" cx="70" cy="70" r="52" fill="none" stroke="#2F8F6B" stroke-width="16" stroke-dasharray="33.94 292.79" stroke-dashoffset="-245.04" style="--c:326.73"/><circle class="seg" cx="70" cy="70" r="52" fill="none" stroke="#9CCDB5" stroke-width="16" stroke-dasharray="27.41 299.32" stroke-dashoffset="-280.98" style="--c:326.73"/><circle class="seg" cx="70" cy="70" r="52" fill="none" stroke="#B4532A" stroke-width="16" stroke-dasharray="14.34 312.39" stroke-dashoffset="-310.39" style="--c:326.73"/></g>
+<text x="70" y="68" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="24" fill="#0F3D2E">212</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="#4A5A52">Records</text></svg><div><div class="lg"><span class="dot" style="background:#0F3D2E"></span><span>Published</span><b>68%</b></div><div class="lg"><span class="dot" style="background:#C9A227"></span><span>With Dean</span><b>7%</b></div><div class="lg"><span class="dot" style="background:#2F8F6B"></span><span>With Program Chair</span><b>11%</b></div><div class="lg"><span class="dot" style="background:#9CCDB5"></span><span>With committee head</span><b>9%</b></div><div class="lg"><span class="dot" style="background:#B4532A"></span><span>Returned</span><b>5%</b></div></div></div></section>
+   <section class="card rise" style="--i:7"><div class="ct"><h2>Waiting for the Dean</h2><a href="#">View all <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="wi" style="--i:0"><div class="wic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div><div class="wt"><b>Community outreach narrative report</b><span>2. Community Extension</span></div><em>Chair approved 2 days ago</em></div><div class="wi" style="--i:1"><div class="wic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div><div class="wt"><b>Alumni tracer summary</b><span>3. Alumni</span></div><em>Chair approved 3 days ago</em></div><div class="wi" style="--i:2"><div class="wic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div><div class="wt"><b>Faculty research output report</b><span>1. Research</span></div><em>Chair approved 3 days ago</em></div><div class="wi" style="--i:3"><div class="wic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div><div class="wt"><b>Accreditation area 3 documents</b><span>6. Quality Assurance</span></div><em>Chair approved 5 days ago</em></div><div class="wi" style="--i:4"><div class="wic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div><div class="wt"><b>Internship placement list</b><span>7. Other Programs</span></div><em>Chair approved 6 days ago</em></div></section>
+   <section class="card rise" style="--i:8"><div class="ct"><h2>Records by program</h2><span class="mini">All records</span></div><div class="dn"><svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Records by program"><g transform="rotate(-90 70 70)"><circle cx="70" cy="70" r="52" fill="none" stroke="#E6EEE9" stroke-width="16"/><circle class="seg" cx="70" cy="70" r="52" fill="none" stroke="#145A3F" stroke-width="16" stroke-dasharray="239.78 86.95" stroke-dashoffset="0.00" style="--c:326.73"/><circle class="seg" cx="70" cy="70" r="52" fill="none" stroke="#C9A227" stroke-width="16" stroke-dasharray="82.95 243.78" stroke-dashoffset="-241.78" style="--c:326.73"/></g>
+<text x="70" y="68" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="24" fill="#0F3D2E">2</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="#4A5A52">Programs</text></svg><div><div class="lg"><span class="dot" style="background:#145A3F"></span><span>Criminology</span><b>74%</b></div><div class="lg"><span class="dot" style="background:#C9A227"></span><span>Forensic Science</span><b>26%</b></div></div></div></section>
+  </div>
+  <section class="card rise" style="--i:9"><div class="ct"><h2>Approval flow</h2><span class="live"><i></i>Healthy</span></div><div class="flow"><div class="fs" style="--i:0"><div class="fc" style="background:#9CCDB5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><b>Faculty</b><span>submit</span><strong>52</strong></div><div class="fa" aria-hidden="true"><svg viewBox="0 0 60 12" width="60" height="12"><path class="dash" d="M2 6h50" stroke="#2F8F6B" stroke-width="2" stroke-dasharray="4 5" fill="none"/><path d="m50 1 8 5-8 5" stroke="#2F8F6B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fs" style="--i:1"><div class="fc" style="background:#9CCDB5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><b>Committee head</b><span>review</span><strong>9</strong></div><div class="fa" aria-hidden="true"><svg viewBox="0 0 60 12" width="60" height="12"><path class="dash" d="M2 6h50" stroke="#2F8F6B" stroke-width="2" stroke-dasharray="4 5" fill="none"/><path d="m50 1 8 5-8 5" stroke="#2F8F6B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fs" style="--i:2"><div class="fc" style="background:#2F8F6B"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><b>Program Chair</b><span>validate</span><strong>5</strong></div><div class="fa" aria-hidden="true"><svg viewBox="0 0 60 12" width="60" height="12"><path class="dash" d="M2 6h50" stroke="#2F8F6B" stroke-width="2" stroke-dasharray="4 5" fill="none"/><path d="m50 1 8 5-8 5" stroke="#2F8F6B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fs" style="--i:3"><div class="fc" style="background:#C9A227"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div><b>Dean</b><span>final approval</span><strong>3</strong></div><div class="fa" aria-hidden="true"><svg viewBox="0 0 60 12" width="60" height="12"><path class="dash" d="M2 6h50" stroke="#2F8F6B" stroke-width="2" stroke-dasharray="4 5" fill="none"/><path d="m50 1 8 5-8 5" stroke="#2F8F6B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fs" style="--i:4"><div class="fc" style="background:#145A3F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></div><b>Published</b><span>visible to all</span><strong>148</strong></div></div></section>
+  <div class="g2">
+   <section class="card rise" style="--i:10"><div class="ct"><h2>Records by committee</h2><span class="mini">This trimester</span></div>
+    <div class="lgd"><span><i class="dot" style="background:#0F3D2E"></i>Real data</span><span><i class="dot" style="background:#9CCDB5"></i>Sample</span></div><div class="vbars"><div class="vc"><span class="vv">117</span><div class="vtrack"><i style="height:90.0%;background:#0F3D2E;--d:0ms"></i></div><span class="vl">Research</span></div><div class="vc"><span class="vv">48</span><div class="vtrack"><i style="height:36.9%;background:#9CCDB5;--d:90ms"></i></div><span class="vl">Extension</span></div><div class="vc"><span class="vv">63</span><div class="vtrack"><i style="height:48.5%;background:#9CCDB5;--d:180ms"></i></div><span class="vl">Alumni</span></div><div class="vc"><span class="vv">39</span><div class="vtrack"><i style="height:30.0%;background:#9CCDB5;--d:270ms"></i></div><span class="vl">Student Dev.</span></div><div class="vc"><span class="vv">41</span><div class="vtrack"><i style="height:31.5%;background:#9CCDB5;--d:360ms"></i></div><span class="vl">Faculty Dev.</span></div><div class="vc"><span class="vv">27</span><div class="vtrack"><i style="height:20.8%;background:#9CCDB5;--d:450ms"></i></div><span class="vl">Quality</span></div><div class="vc"><span class="vv">22</span><div class="vtrack"><i style="height:16.9%;background:#9CCDB5;--d:540ms"></i></div><span class="vl">Other</span></div></div></section>
+   <section class="card rise" style="--i:11"><div class="ct"><h2>Recent activity</h2><a href="#">View all <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ai" style="--i:0"><div class="aic" style="background:#9CCDB5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></div><div><b>Faculty research output report submitted</b><span>1. Research · 2 minutes ago</span></div></div><div class="ai" style="--i:1"><div class="aic" style="background:#2F8F6B"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Alumni tracer summary approved by Program Chair</b><span>3. Alumni · 18 minutes ago</span></div></div><div class="ai" style="--i:2"><div class="aic" style="background:#B4532A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg></div><div><b>Training record returned with a note</b><span>5. Faculty Development · 1 hour ago</span></div></div><div class="ai" style="--i:3"><div class="aic" style="background:#9CCDB5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><b>New account request from a UC email</b><span>Users and roles · 2 hours ago</span></div></div><div class="ai" style="--i:4"><div class="aic" style="background:#C9A227"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Dean approved the Community outreach report</b><span>2. Community Extension · 4 hours ago</span></div></div></section>
+  </div>
+ </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1080}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
 class Component extends DCLogic {
-  renderVals() {
-    const built = {tag:'Built',bg:'#145A3F',fg:'#fff'}, plan = {tag:'Planned',bg:'#EEF3EF',fg:'#0F3D2E'};
-    const c = (name,kra,t,line,src) => Object.assign({name,kra,line,src}, t);
-    return {
-      names: ['1. Research','2. Community Extension','3. Alumni','4. Student Development','5. Faculty Development','6. Quality Assurance','7. Other Programs'],
-      checks: [
-        {label:'Account requests',value:'None waiting'},
-        {label:'Last backup',value:'Not set up yet'},
-        {label:'Disk space',value:'Not checked yet'}
-      ],
-      committees: [
-        c('1. Research','Research and Publication',built,'81 student and 36 faculty research titles','From the current spreadsheet'),
-        c('2. Community Extension','Community and Linkages',plan,'Not built yet',''),
-        c('3. Alumni','Alumni, Tracer',plan,'Not built yet',''),
-        c('4. Student Development','Student Development Program',plan,'Not built yet',''),
-        c('5. Faculty Development','Faculty Development Program, faculty training',plan,'Not built yet',''),
-        c('6. Quality Assurance','Quality Assurance',plan,'Not built yet',''),
-        c('7. Other Programs','Internship, Library',plan,'Not built yet','')
-      ]
-    };
-  }
+  renderVals() { return {}; }
 }
 </script>
 </body>
