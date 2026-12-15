@@ -5,15 +5,16 @@ Mockup canvas (private, owner only): https://claude.ai/artifact/KfE8ZBzDbGH3JxWo
 Source files for the screens are in [design/screens/](design/screens/). The logos are in [../assets/logos/](../assets/logos/).
 
 ## Screens
-The canvas has six sections and 33 screens. Source files are in [design/screens/](design/screens/). Every screen links to the others (use Play on the canvas): sidebar items, buttons, table rows, cards, and the pinned Ask Sarge button all open a screen.
-1. **Sign in, Dean overview, and the pinned AI:** `Signin`, `Create-Account`, `Sarge-Panel` (the AI panel, see [ai-assistant.md](ai-assistant.md)), and `Overview`.
-2. **Dean and admin screens:** `Approvals` (waiting items and change requests), `Reports` (filing status by committee), `Report` (one report with its approval steps), `Users-Roles`, `Audit-Log`.
-3. **Program workspace:** `Main` (Criminology), `Main-Forensic`, and `Workspace` (a Key Result Area folder).
-4. **Research committee:** built from the existing Research app (`committees/01-research/standalone-v1`): `Research-Home`, `Research-Records`, `Research-Record` (drawer), `Research-Faculty`, `Research-Defense`, `Research-Tasks`, `Research-Grants` (empty state), `Research-DataQuality`, `Research-AskAI`.
-5. **Other committees, home screens:** `<Committee>-Home`.
-6. **Other committees, record lists:** `<Committee>-Records`. One list per committee. The record types (for example Alumni list, Tracer study) are tabs on it. Each committee session decides its own columns and sidebar.
+The canvas has 101 screens in 12 sections: sign in and account, Dean overview, Dean and admin, Program workspace, Key Result Areas, Research, and one section for each of the other six committees. Source files are in [design/screens/](design/screens/). Every sidebar item, button, row and card opens a screen (use Play on the canvas). The look is finished; only the backend is missing.
 
-Sidebar rules: keep it short. Home, the committee's records, Approvals, Reports, Program workspace. Change requests live inside Approvals, not in the sidebar. Sarge is not in the sidebar.
+- **Account:** `Signin`, `Create-Account`, `Account-Pending`, `Account`, `Notifications`, `Sarge-Panel`.
+- **Dean and admin:** `Overview`, `Approvals`, `Reports`, `Report` (with `File-Preview`, `Return-Note`, `Decision-Approved`, `Decision-Returned`), `Change-Request`, `Request-Sent`, `Request-Review`, `Users-Roles`, `User-Detail`, `Audit-Log`, `Export`, `Upload`.
+- **Program workspace:** `Main`, `Main-Forensic`, `Academic-Concerns`, `Academic-Trimester`, `School-Calendar`, `Minutes`, `Documentation-Others`, `Endterm`, `Endterm-Faculty`, `Portfolio-Templates`, `Forms-Others`, `PC-Report`, `Course-Offerings`, `Faculty-Loadings`, `PC-Memo`.
+- **Key Result Areas:** `Workspace` (Alumni) and `KRA-<name>` for the other eight.
+- **Research:** built from the existing Research app: `Research-Home`, `Research-Records`, `Research-Record` (drawer), `Research-New`, `Research-Saved`, `Research-Faculty`, `Research-Defense`, `Research-Tasks`, `Research-Grants`, `Research-DataQuality`, `Research-AskAI`.
+- **Each other committee:** `<Committee>-Home`, one page per feature (`<Committee>-<Feature>`, for example `Alumni-Tracer-study`), `<Committee>-New` (add a record), `<Committee>-Saved`. A committee's session may change the columns and fields of its own pages.
+
+Sidebar rules: Home, the committee's own features, Approvals, Reports, Program workspace. Change requests live inside Approvals. Sarge is not in the sidebar.
 
 The Research overview uses the same patterns as the Dean overview: stat cards with rings, donuts, bars, approval flow, activity. Research figures are real counts from the spreadsheet (81 student, 36 faculty research, 69 completed, 32 with a full-paper link, 25 defense entries, 0 abstracts). Titles, names, and rows are placeholders. Everything on the other screens is sample data.
 
