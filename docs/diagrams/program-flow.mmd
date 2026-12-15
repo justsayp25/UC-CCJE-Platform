@@ -1,0 +1,47 @@
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Calibri, Arial','fontSize':'16px','primaryColor':'#EEF3EF','primaryBorderColor':'#145A3F','primaryTextColor':'#0F3D2E','lineColor':'#5B6F64'}}}%%
+flowchart LR
+  ROOT(["Criminology Program"]):::root
+
+  ROOT --> AC["Academic Concerns"]:::sec
+  ROOT --> DOC["Documentation"]:::sec
+  ROOT --> ER["Endterm Requirements"]:::sec
+  ROOT --> FT["Forms and Templates"]:::sec
+  ROOT --> KRA["Key Result Areas (KRA)"]:::sec
+  ROOT --> PC["PC's Corner"]:::sec
+
+  AC --> AY1["AY ____-____"]
+  AY1 --> TRI1["1st / 2nd / 3rd Trimester"]
+  TRI1 --> CAL["School Calendar"]:::leaf
+
+  DOC --> MIN["Minutes of Meetings"]:::leaf
+  DOC --> DOT["Others"]:::leaf
+
+  ER --> FAC["Folder for each Criminology faculty"]:::leaf
+
+  FT --> PT["Portfolio Templates"]:::leaf
+  FT --> FTO["Others"]:::leaf
+
+  KRA --> K1["Alumni"]
+  KRA --> K2["Community and Linkages"]
+  KRA --> K3["Faculty Development Program"]
+  KRA --> K4["Internship"]
+  KRA --> K5["Library"]
+  KRA --> K6["Quality Assurance"]
+  KRA --> K7["Research and Publication"]
+  KRA --> K8["Student Development Program"]
+  KRA --> K9["Tracer"]
+  K1 & K2 & K3 & K4 & K5 & K6 & K7 & K8 & K9 --> KAY["AY 2026-2027"]
+  KAY --> KT["1st / 2nd / 3rd Trimester"]
+  KT --> KI["Program of Action<br/>AAR<br/>Endterm Report<br/>Communication Letter<br/>Others"]:::leaf
+
+  PC --> P1["Program Chair's Report"]
+  PC --> P2["Course Offerings"]
+  PC --> P3["Faculty Loadings"]
+  PC --> P4["Memo"]:::leaf
+  P1 & P2 & P3 --> PAY["By AY, then Trimester"]:::leaf
+
+  classDef root fill:#0F3D2E,stroke:#0F3D2E,color:#ffffff,font-weight:bold
+  classDef sec fill:#145A3F,stroke:#145A3F,color:#ffffff,font-weight:bold
+  classDef leaf fill:#FFF6D6,stroke:#C9A227,color:#1A1A1A
+  classDef mid fill:#EEF3EF,stroke:#145A3F,color:#0F3D2E
+  class AY1,TRI1,K1,K2,K3,K4,K5,K6,K7,K8,K9,KAY,KT,P1,P2,P3 mid

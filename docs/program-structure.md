@@ -2,6 +2,12 @@
 
 Source: handwritten note "Criminology Program". Each program (Criminology first) gets one workspace with these six sections. The sections sit on top of the committees, so a program workspace pulls from committee records instead of copying them.
 
+## Diagram
+
+![Criminology Program flow](diagrams/program-flow.png)
+
+Source: [diagrams/program-flow.mmd](diagrams/program-flow.mmd) (Mermaid). Edit it and re-render if the structure changes.
+
 ## Sections
 
 ### 1. Academic Concerns
