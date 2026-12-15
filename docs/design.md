@@ -10,7 +10,9 @@ Source files for the screens are in [design/screens/](design/screens/). The logo
 - **Workspace:** a Key Result Area page (Alumni, 1st Trimester) with the approval steps.
 - **Signin:** create account with a UC email and a code.
 
-Statuses and names on the screens are samples only.
+Statuses and names on the screens are samples only, except the 117 Research titles on the Overview.
+
+**Overview is the base screen.** Every committee session starts from `design/screens/Overview.dc.html` and the tokens in [../platform/design/tokens.css](../platform/design/tokens.css). A preview image is at [design/overview.png](design/overview.png).
 
 ## Status
 Home screens differ by role:
@@ -19,6 +21,32 @@ Home screens differ by role:
 - Committee head and faculty: see their own committee and program workspace.
 
 Still to draw: the Program Chair view, a faculty view, and the Forensic Science workspace. The structure is in [decisions.md](decisions.md).
+
+## Design philosophy
+- **Calm and clear.** Pale green background, frosted white cards, lots of space. The college is the star, not the software.
+- **Numbers first.** Big number, then a chart, then the table. One idea per card.
+- **Role decides the view.** Same look for everyone. What is shown depends on the role.
+- **Honest data.** Sample figures are always tagged "Sample". Real data and sample data use different colors in charts. Never show a made-up number as real.
+- **Same colors mean the same thing everywhere.** Dark green is published or real. Mid green is Program Chair. Light green is committee head or faculty. Gold is waiting for the Dean or needs attention. Orange is returned. No red.
+- **Motion is short and useful.** Cards rise once on load, bars and charts fill, the flow arrows move. Nothing loops except the live dots and arrows. Respect reduced motion.
+- **Plain words.** Short labels. No filler text.
+- **Readable.** Text contrast 4.5:1 or better, real buttons and links, icons are simple 2px line icons, no emoji.
+
+## Layout
+- Page width 1280. Left sidebar 232px with both seals, then Workspace and Admin links.
+- Top bar: search, notifications, user and role.
+- Page header: title, subtitle, filters (program, academic year and trimester).
+- Then stat cards, then a table and a chart, then donuts and lists, then the approval flow, then bars and activity.
+- Cards: radius 20, padding 20, soft shadow, lift 3px on hover.
+
+## Parts to reuse
+Stat card with trend line, table with progress bars, status pill, line chart, donut with legend, approval flow strip, bar chart, activity feed, "waiting" list.
+
+## Rules for committee sessions
+- Reuse the parts above. Do not invent new styles, colors, or fonts.
+- Design screens on the shared canvas, only on your own artboards. Name them `<committee>-<screen>.dc.html`, for example `Alumni-Home.dc.html`. Do not edit another committee's artboards.
+- Re-read the canvas before each publish. If the version moved, merge, do not overwrite.
+- Code your screens with the tokens in `platform/design/tokens.css`.
 
 ## Look
 - Logos: University of the Cordilleras seal and CCJE seal ("We Serve and Protect"). Always show both together in the header, on white.

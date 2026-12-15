@@ -1,0 +1,10 @@
+/* UC-CCJE Platform design tokens. Every committee uses these. Do not add new colors in a committee folder. */
+:root{
+  --green-900:#0F3D2E; --green-700:#145A3F; --green-500:#2F8F6B; --green-200:#9CCDB5; --green-100:#E3F0E9;
+  --gold:#C9A227; --gold-bg:#FFF8E1; --orange:#B4532A;          /* gold = needs attention, orange = returned */
+  --bg:#EEF4F0; --card:rgba(255,255,255,.74); --border:#D6E0DA; --track:#E3ECE6;
+  --text:#14201B; --muted:#4A5A52;
+  --radius-card:20px; --radius-control:12px; --pad-card:20px; --gap:18px;
+  --shadow:0 8px 28px rgba(15,61,46,.07); --shadow-hover:0 14px 34px rgba(15,61,46,.12);
+  --font-head:'Space Grotesk',sans-serif; --font-body:Inter,system-ui,sans-serif;
+}

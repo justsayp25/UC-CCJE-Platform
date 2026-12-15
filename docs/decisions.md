@@ -71,3 +71,6 @@ Updated 2026-12-15. Every session follows these.
 ## Ownership
 - Committees have admin access. Jesse keeps access as the builder.
 - To agree in writing with the Dean and UC IT before launch.
+
+## Design
+One shared canvas and one set of tokens for all committees. Rules in [design.md](design.md).
